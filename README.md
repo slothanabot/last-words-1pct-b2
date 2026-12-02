@@ -31,6 +31,14 @@ The program writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default
 `/output`). Before writing it checks the line is a single line of 1–200
 characters, then prints the character and word count.
 
+## Revision (2026-12-03)
+
+The checks are now split into five small validators — blank, single
+line, printable, length, no padding — so a failure names the exact
+gate rule that broke. The write is verified too: `main.py` reads
+`entry.txt` back and refuses to finish unless the bytes on disk match
+the checked line exactly. The line itself is unchanged.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
